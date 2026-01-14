@@ -220,16 +220,23 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 // 解析命令行参数
 func parseArguments() -> String {
     let arguments = CommandLine.arguments
-
-    // 第一个参数是程序本身的路径，从第二个参数开始
-    if arguments.count > 1 {
-        // 将所有参数用换行符连接（而不是空格）
-        let content = arguments[1...].joined(separator: "\n")
-        return content
-    } else {
-        // 没有参数直接退出, 目前看来用exit就行
-        // NSApplication.shared.terminate(nil)
+    if arguments.count != 2 {
         exit(1)
+    }
+    let f = Double(arguments[1])
+    if f == nil {
+        return "Invalid time"
+    } else {
+        var timestamp = f!
+        if timestamp > 1e10 {
+            timestamp = timestamp / 1000
+        }
+        let date = Date(timeIntervalSince1970: timestamp)
+        let formatter = DateFormatter()
+        formatter.timeZone = TimeZone.current
+        formatter.locale = Locale.current
+        formatter.dateFormat = "yyyy-MM-dd HH:mm:ss.SSS"
+        return formatter.string(from: date)
     }
 }
 
