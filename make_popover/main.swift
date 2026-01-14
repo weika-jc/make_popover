@@ -218,23 +218,21 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 }
 
 // 解析命令行参数
-func parseArguments() -> String {
-    let arguments = CommandLine.arguments
-
-    // 第一个参数是程序本身的路径，从第二个参数开始
-    if arguments.count > 1 {
-        // 将所有参数用换行符连接（而不是空格）
-        let content = arguments[1...].joined(separator: "\n")
-        return content
-    } else {
-        // 没有参数直接退出, 目前看来用exit就行
-        // NSApplication.shared.terminate(nil)
+func parseContent() -> String {
+    var lines: [String] = []
+    while let line = readLine() {
+        lines.append(line.trimmingCharacters(in: .newlines))
+    }
+    // 没有参数直接退出, 目前看来用exit就行
+    if lines.count == 0 {
         exit(1)
     }
+    // 将所有参数用换行符连接（而不是空格）
+    return lines.joined(separator: "\n")
 }
 
 // 主函数
-let contentText = parseArguments()
+let contentText = parseContent()
 
 let app = NSApplication.shared
 app.setActivationPolicy(.accessory)
