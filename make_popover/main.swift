@@ -27,28 +27,28 @@ class PopoverContentViewController: NSViewController {
         let isSingleLine = !contentText.contains("\n")
 
         // 创建文本标签
-        let label: NSTextField
+        let label = NSTextView()
+        label.string = contentText
         if isSingleLine {
             // 单行文本 - 使用普通标签，居中对齐
-            label = NSTextField(labelWithString: contentText)
             label.alignment = .center
         } else {
             // 多行文本 - 使用自动换行标签，左对齐
-            label = NSTextField(wrappingLabelWithString: contentText)
             label.alignment = .left
         }
 
         // 计算文本所需的尺寸
         let maxWidth: CGFloat = 600  // 最大宽度
-        let minWidth: CGFloat = 200  // 最小宽度
-        let padding: CGFloat = 20    // 内边距
+        let minWidth: CGFloat = 120  // 最小宽度
+        let padding: CGFloat = 16    // 内边距
         let fontSize: CGFloat = 16
 
         label.font = NSFont.systemFont(ofSize: fontSize)
         label.isEditable = false
         label.isSelectable = true
         label.drawsBackground = false
-        label.isBordered = false
+        label.textContainerInset = .zero
+        label.textContainer?.lineFragmentPadding = 0
 
         // 计算文本实际大小
         let constraintSize = NSSize(width: maxWidth - padding * 2, height: CGFloat.greatestFiniteMagnitude)
