@@ -10,7 +10,7 @@
 
 ```shell
 mkdir -p $HOME/.scripts/bin
-cp ./bin/time_convert $HOME/.scripts/bin/time_convert
+curl -o $HOME/.scripts/bin/time_convert https://raw.githubusercontent.com/weika-jc/make_popover/refs/heads/var/time-convert/bin/make_popover
 chmod +x $HOME/.scripts/bin/time_convert
 ```
 
